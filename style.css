@@ -1,0 +1,309 @@
+/* =============================================================
+   style.css — Classic Calculator
+   A clean, professional dark-body calculator inspired by
+   physical handheld calculators (think Casio / iPhone Calculator).
+   ============================================================= */
+
+
+/* ---- 1. CSS CUSTOM PROPERTIES (Variables) ----
+   Centralising all colours, sizes, and timings here makes
+   the design easy to modify — change one value, update everywhere. */
+:root {
+  /* Palette */
+  --clr-bg:           #1a1a1a;        /* Page background — near-black */
+  --clr-body:         #2d2d2d;        /* Calculator outer shell */
+  --clr-body-shadow:  #111111;        /* Bottom shadow of the shell */
+  --clr-display-bg:   #0d0d0d;        /* Display screen */
+  --clr-display-text: #ffffff;        /* Main number on display */
+  --clr-expr-text:    #888888;        /* Dimmer colour for expression row */
+
+  --clr-btn-number:   #3a3a3a;        /* Number button face */
+  --clr-btn-number-hover: #4a4a4a;
+  --clr-btn-number-active: #555555;
+
+  --clr-btn-utility:  #505050;        /* C / ± / % */
+  --clr-btn-utility-hover: #626262;
+  --clr-btn-utility-active: #6e6e6e;
+
+  --clr-btn-operator: #ff9500;        /* ÷ × − + */
+  --clr-btn-operator-hover: #ffaa33;
+  --clr-btn-operator-active: #cc7700;
+  --clr-btn-operator-active-face: #ffffff; /* text when operator is selected */
+
+  --clr-btn-equals:   #ff9500;        /* = shares orange accent */
+  --clr-btn-text-light: #ffffff;
+  --clr-btn-text-dark:  #1a1a1a;
+
+  /* Sizing */
+  --calc-width:     340px;
+  --btn-size:        72px;            /* Default square button */
+  --btn-radius:      50%;             /* Circular buttons */
+  --btn-gap:         12px;
+
+  /* Typography */
+  --font-display:   "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-buttons:   "SF Pro Text",    "Helvetica Neue", Arial, sans-serif;
+
+  /* Animation */
+  --transition-fast: 0.1s ease;
+  --transition-med:  0.2s ease;
+}
+
+
+/* ---- 2. RESET & BASE ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--clr-bg);
+
+  /* Subtle radial spotlight behind the calculator */
+  background-image: radial-gradient(ellipse at 50% 40%, #2a2a2a 0%, #111 70%);
+  font-family: var(--font-buttons);
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ---- 3. PAGE WRAPPER ---- */
+/* Flex column that stacks the calc + keyboard hint */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.keyboard-hint {
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+
+/* ---- 4. CALCULATOR SHELL ---- */
+.calculator {
+  width: var(--calc-width);
+  background: var(--clr-body);
+  border-radius: 28px;
+  padding: 20px 20px 24px;
+
+  /* Multi-layer shadow: depth below + subtle highlight on top edge */
+  box-shadow:
+    0  8px  0   0   var(--clr-body-shadow),   /* thick bottom ledge */
+    0 16px 40px 0   rgba(0, 0, 0, 0.7),        /* ambient drop shadow */
+    0  1px  0   0   rgba(255,255,255,0.06) inset; /* top-edge sheen */
+}
+
+
+/* ---- 5. DISPLAY ---- */
+.display {
+  background: var(--clr-display-bg);
+  border-radius: 14px;
+  padding: 16px 20px 14px;
+  margin-bottom: 18px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+
+  /* Inner bezel effect */
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.6),
+    inset 0 0  2px  rgba(0,0,0,0.9);
+}
+
+/* Small expression line (e.g. "8 ×") */
+.display__expression {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--clr-expr-text);
+  min-height: 22px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: color var(--transition-med);
+}
+
+/* Main number */
+.display__value {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 300;               /* Thin weight = classic LCD feel */
+  color: var(--clr-display-text);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: font-size var(--transition-fast);
+}
+
+/* Automatically shrink text when the number is long */
+.display__value.shrink-sm  { font-size: 38px; }
+.display__value.shrink-xs  { font-size: 28px; }
+.display__value.shrink-xxs { font-size: 22px; }
+
+
+/* ---- 6. BUTTON GRID ---- */
+/* 4-column grid; the "0" button spans 2 columns via btn--wide */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--btn-size));
+  gap: var(--btn-gap);
+  justify-content: center;
+}
+
+
+/* ---- 7. BASE BUTTON STYLES ---- */
+.btn {
+  width:  var(--btn-size);
+  height: var(--btn-size);
+  border: none;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  font-family: var(--font-buttons);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--clr-btn-text-light);
+  user-select: none;
+
+  /* Push-down shadow for 3-D feel */
+  box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+
+  /* Smooth hover & press */
+  transition:
+    background-color var(--transition-fast),
+    transform        var(--transition-fast),
+    box-shadow       var(--transition-fast);
+
+  /* Centre the label */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Press-down animation */
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.4);
+}
+
+/* Keyboard-focus ring for accessibility */
+.btn:focus-visible {
+  outline: 2px solid var(--clr-btn-operator);
+  outline-offset: 3px;
+}
+
+
+/* ---- 8. BUTTON VARIANTS ---- */
+
+/* Number buttons (0–9) */
+.btn--number {
+  background-color: var(--clr-btn-number);
+}
+.btn--number:hover  { background-color: var(--clr-btn-number-hover); }
+.btn--number:active { background-color: var(--clr-btn-number-active); }
+
+/* Utility buttons (C, ±, %) */
+.btn--utility {
+  background-color: var(--clr-btn-utility);
+}
+.btn--utility:hover  { background-color: var(--clr-btn-utility-hover); }
+.btn--utility:active { background-color: var(--clr-btn-utility-active); }
+
+/* Operator buttons (÷, ×, −, +) */
+.btn--operator {
+  background-color: var(--clr-btn-operator);
+  font-size: 26px;
+  font-weight: 300;
+}
+.btn--operator:hover  { background-color: var(--clr-btn-operator-hover); }
+.btn--operator:active { background-color: var(--clr-btn-operator-active); }
+
+/* When an operator is "selected" (waiting for second operand),
+   the button inverts: white background, orange text */
+.btn--operator.is-active {
+  background-color: #ffffff;
+  color: var(--clr-btn-operator);
+}
+.btn--operator.is-active:hover {
+  background-color: #f0f0f0;
+}
+
+/* Equals button */
+.btn--equals {
+  background-color: var(--clr-btn-equals);
+  font-size: 26px;
+}
+.btn--equals:hover  { background-color: var(--clr-btn-operator-hover); }
+.btn--equals:active { background-color: var(--clr-btn-operator-active); }
+
+/* Wide "0" button: occupies 2 columns, left-aligned label */
+.btn--wide {
+  grid-column: span 2;
+  width: calc(var(--btn-size) * 2 + var(--btn-gap));
+  border-radius: calc(var(--btn-size) / 2);   /* pill shape */
+  justify-content: flex-start;
+  padding-left: 26px;
+  font-size: 22px;
+}
+
+
+/* ---- 9. ERROR STATE ---- */
+/* When the display shows "Error", colour it red */
+.display--error .display__value {
+  color: #ff453a;
+}
+
+
+/* ---- 10. RESPONSIVE — TABLET & MOBILE ---- */
+@media (max-width: 400px) {
+  :root {
+    --calc-width: 300px;
+    --btn-size:   62px;
+    --btn-gap:    10px;
+  }
+  .display__value        { font-size: 44px; }
+  .display__value.shrink-sm  { font-size: 34px; }
+  .display__value.shrink-xs  { font-size: 26px; }
+  .display__value.shrink-xxs { font-size: 20px; }
+  .btn                   { font-size: 20px; }
+  .btn--operator,
+  .btn--equals           { font-size: 24px; }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --calc-width: 260px;
+    --btn-size:   54px;
+    --btn-gap:    8px;
+  }
+  .display__value        { font-size: 38px; }
+  .btn                   { font-size: 18px; }
+}
+
+
+/* ---- 11. REDUCED MOTION ---- */
+/* Respects users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .display__value,
+  .display__expression {
+    transition: none;
+  }
+}

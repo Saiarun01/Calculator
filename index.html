@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Calculator</title>
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== MAIN CALCULATOR WRAPPER ===== -->
+  <!-- This centers the calculator on the page -->
+  <div class="page-wrapper">
+
+    <div class="calculator" role="application" aria-label="Calculator">
+
+      <!-- ===== DISPLAY SECTION ===== -->
+      <!-- Shows the current input and the result -->
+      <div class="display" aria-live="polite" aria-label="Calculator display">
+
+        <!-- Small text showing the previous expression (e.g., "8 ×") -->
+        <div class="display__expression" id="expression" aria-label="Expression"></div>
+
+        <!-- Main number display -->
+        <div class="display__value" id="display">0</div>
+
+      </div>
+      <!-- /display -->
+
+      <!-- ===== BUTTON GRID ===== -->
+      <!-- Buttons are arranged in a 4-column grid -->
+      <div class="btn-grid">
+
+        <!-- ROW 1: Utility buttons -->
+        <!-- data-action tells script.js what each button does -->
+        <button class="btn btn--utility" data-action="clear"         aria-label="Clear">C</button>
+        <button class="btn btn--utility" data-action="toggle-sign"   aria-label="Toggle positive or negative">±</button>
+        <button class="btn btn--utility" data-action="percent"       aria-label="Percent">%</button>
+        <button class="btn btn--operator" data-action="operator" data-value="÷" aria-label="Divide">÷</button>
+
+        <!-- ROW 2: 7 8 9 × -->
+        <button class="btn btn--number" data-action="number" data-value="7">7</button>
+        <button class="btn btn--number" data-action="number" data-value="8">8</button>
+        <button class="btn btn--number" data-action="number" data-value="9">9</button>
+        <button class="btn btn--operator" data-action="operator" data-value="×" aria-label="Multiply">×</button>
+
+        <!-- ROW 3: 4 5 6 - -->
+        <button class="btn btn--number" data-action="number" data-value="4">4</button>
+        <button class="btn btn--number" data-action="number" data-value="5">5</button>
+        <button class="btn btn--number" data-action="number" data-value="6">6</button>
+        <button class="btn btn--operator" data-action="operator" data-value="-" aria-label="Subtract">−</button>
+
+        <!-- ROW 4: 1 2 3 + -->
+        <button class="btn btn--number" data-action="number" data-value="1">1</button>
+        <button class="btn btn--number" data-action="number" data-value="2">2</button>
+        <button class="btn btn--number" data-action="number" data-value="3">3</button>
+        <button class="btn btn--operator" data-action="operator" data-value="+" aria-label="Add">+</button>
+
+        <!-- ROW 5: 0 (wide) . = -->
+        <button class="btn btn--number btn--wide" data-action="number" data-value="0">0</button>
+        <button class="btn btn--number" data-action="decimal" aria-label="Decimal point">.</button>
+        <button class="btn btn--equals" data-action="equals" aria-label="Equals">=</button>
+
+      </div>
+      <!-- /btn-grid -->
+
+    </div>
+    <!-- /calculator -->
+
+    <!-- Keyboard shortcut hint shown below the calculator -->
+    <p class="keyboard-hint">Keyboard supported &nbsp;|&nbsp; Esc = Clear &nbsp;|&nbsp; Enter = Equals &nbsp;|&nbsp; Backspace = Delete</p>
+
+  </div>
+  <!-- /page-wrapper -->
+
+  <!-- Link to external JavaScript file — placed at end of body so DOM is ready -->
+  <script src="script.js"></script>
+
+</body>
+</html>
